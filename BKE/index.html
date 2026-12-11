@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<head>
+	<title>Boter, Kaas & Eieren</title>
+	<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    text-align: center;
+    font-family: Arial, sans-serif;
+  }
+  #speelveld {
+	display: grid;
+    grid-template-columns: repeat(3, 200px);
+    grid-template-rows: repeat(3, 200px);
+    position: relative;
+    width: 600px;
+    height: 600px;
+    border: 2px solid black;
+    flex-direction: column;
+  }
+  .cell {
+	width: 200px;
+	height: 200px;
+	border: 1.5px solid black;
+	margin-bottem: 2px;
+  }
+  #select {
+	width: 180px;
+	height: 180px;
+  }
+    </style>
+</head>
+<body>
+	<p id="status"></p>
+	<div id="speelveld">
+		<div class="cell" id="cell1"></div><div class="cell" id="cell4"></div><div class="cell" id="cell7"></div>
+		<div class="cell" id="cell2"></div><div class="cell" id="cell5"></div><div class="cell" id="cell8"></div>
+		<div class="cell" id="cell3"></div><div class="cell" id="cell6"></div><div class="cell" id="cell9"></div>
+	</div>
+</body>
+<script>
+	const circle = `<svg viewBox="0 0 100 100" width="190" height="190"><circle cx="50" cy="50" r="30" fill="none" stroke="blue" stroke-width="10"/></svg>`
+	const cross = `<svg viewBox="0 0 100 100" width="180" height="180"><line x1="20" y1="20" x2="80" y2="80" stroke="red" stroke-width="10" stroke-linecap="round"/><line x1="80" y1="20" x2="20" y2="80" stroke="red" stroke-width="10" stroke-linecap="round"/></svg>`
+	const cell1 = document.getElementById("cell1")
+	const cell2 = document.getElementById("cell2")
+	const cell3 = document.getElementById("cell3")
+	const cell4 = document.getElementById("cell4")
+	const cell5 = document.getElementById("cell5")
+	const cell6 = document.getElementById("cell6")
+	const cell7 = document.getElementById("cell7")
+	const cell8 = document.getElementById("cell8")
+	const cell9 = document.getElementById("cell9")
+	const statustxt = document.getElementById("status")
+	let turn = "x"
+	let filled = 0
+	let state = "X is aan de beurt!"
+	
+	function place(id) {
+		if (filled === 9) {
+			state = "Gelijk Spel!"
+			update()
+			return
+		}
+		const cell = document.getElementById("cell" + id)
+		if (cell.innerHTML) {return}
+		const icon = document.createElement("div")
+		if (turn === "o") {
+			icon.innerHTML = circle
+			turn = "x"
+			state = "X is aan de beurt!"
+		}
+		else if (turn === "x") {
+			icon.innerHTML = cross
+			turn = "o"
+			state = "O is aan de beurt!"
+		}
+		filled = filled + 1
+		cell.appendChild(icon)
+		update()
+	}
+	
+	function update() {
+		statustxt.innerHTML = state
+		if (filled === 9) {statustxt.innerHTML = "Gelijk Spel!"}
+	}
+	
+	cell1.addEventListener('click', (event) => place(1));
+	cell2.addEventListener('click', (event) => place(2));
+	cell3.addEventListener('click', (event) => place(3));
+	cell4.addEventListener('click', (event) => place(4));
+	cell5.addEventListener('click', (event) => place(5));
+	cell6.addEventListener('click', (event) => place(6));
+	cell7.addEventListener('click', (event) => place(7));
+	cell8.addEventListener('click', (event) => place(8));
+	cell9.addEventListener('click', (event) => place(9));
+</script>
