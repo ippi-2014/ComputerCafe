@@ -43,6 +43,13 @@
 	</div>
 </body>
 <script>
+	const winnaars = [
+		["cell1", "cell4", "cell7"], ["cell2", "cell5", "cell8"], ["cell3", "cell6", "cell9"],
+		["cell1", "cell2", "cell3"], ["cell4", "cell5", "cell6"], ["cell7", "cell8", "cell9"],
+		["cell1", "cell5", "cell9"], ["cell7", "cell5", "cell3"]
+	]
+	
+	let cells = {cell1:"",cell2:"",cell3:"",cell4:"",cell5:"",cell6:"",cell7:"",cell8:"",cell9:""}
 	const circle = `<svg viewBox="0 0 100 100" width="190" height="190"><circle cx="50" cy="50" r="30" fill="none" stroke="blue" stroke-width="10"/></svg>`
 	const cross = `<svg viewBox="0 0 100 100" width="180" height="180"><line x1="20" y1="20" x2="80" y2="80" stroke="red" stroke-width="10" stroke-linecap="round"/><line x1="80" y1="20" x2="20" y2="80" stroke="red" stroke-width="10" stroke-linecap="round"/></svg>`
 	const cell1 = document.getElementById("cell1")
@@ -80,9 +87,21 @@
 		}
 		filled = filled + 1
 		cell.appendChild(icon)
+		cells["cell" + id] = turn
 		update()
 	}
 	
+	function heeftDrieUit(arr1, arr2) {
+		const gevonden = arr1.filter(waarde => arr2.includes(waarde))
+		return gevonden.length >= 3
+	}
+	
+	function checkWinners() {
+		const xCellen = Object.keys(cells).filter(sleutel => cells[sleutel] === "x")
+		const oCellen = Object.keys(cells).filter(sleutel => cells[sleutel] === "o")
+		if (heeftDrieUit(xCellen, winnaars)) {console.log("yuh")}
+	}
+		
 	function update() {
 		statustxt.innerHTML = state
 		if (filled === 9) {statustxt.innerHTML = "Gelijk Spel!"}
