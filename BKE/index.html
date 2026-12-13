@@ -88,6 +88,7 @@
 		const icon = document.createElement("div")
 		if (turn === "o") {
 			icon.innerHTML = circle
+			cellstatus(id) = "o"
 			turn = "x"
 			state = "X is aan de beurt!"
 		}
@@ -111,8 +112,8 @@
 	function checkWinners() {
 		const xCellen = Object.keys(cells).filter(sleutel => cells[sleutel] === "x")
 		const oCellen = Object.keys(cells).filter(sleutel => cells[sleutel] === "o")
-		if (heeftDrieUit(winnaars, xCellen)) {console.log("yuh x")}
-		if (heeftDrieUit(winnaars, oCellen)) {console.log("yuh o")}
+		if ((oCellen, winaars) {console.log("o")});
+		if ((oCellen, winaars) {console.log("o")});
 	}
 		
 	function update() {
