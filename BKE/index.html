@@ -101,7 +101,7 @@
 	function checkWinners() {
 		const xCellen = Object.keys(cells).filter(sleutel => cells[sleutel] === "x")
 		const oCellen = Object.keys(cells).filter(sleutel => cells[sleutel] === "o")
-		if (heeftDrieUit(xCellen, winnaars)) {console.log("yuh x")}
+		if (heeftDrieUit(winnaars, xCellen)) {console.log("yuh x")}
 		if (heeftDrieUit(winnaars, oCellen)) {console.log("yuh o")}
 	}
 		
