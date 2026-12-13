@@ -41,6 +41,7 @@
 		<div class="cell" id="cell2"></div><div class="cell" id="cell5"></div><div class="cell" id="cell8"></div>
 		<div class="cell" id="cell3"></div><div class="cell" id="cell6"></div><div class="cell" id="cell9"></div>
 	</div>
+	<div> cellstate </div>
 </body>
 <script>
 	const winnaars = [
@@ -62,6 +63,7 @@
 	const cell8 = document.getElementById("cell8")
 	const cell9 = document.getElementById("cell9")
 	const statustxt = document.getElementById("status")
+	const cellstate = document.getElementById("cellstatus")
 	let turn = "x"
 	let filled = 0
 	let state = "X is aan de beurt!"
@@ -99,7 +101,7 @@
 	function checkWinners() {
 		const xCellen = Object.keys(cells).filter(sleutel => cells[sleutel] === "x")
 		const oCellen = Object.keys(cells).filter(sleutel => cells[sleutel] === "o")
-		if (heeftDrieUit(winnaars, xCellen)) {console.log("yuh x")}
+		if (heeftDrieUit(xCellen, winnaars)) {console.log("yuh x")}
 		if (heeftDrieUit(winnaars, oCellen)) {console.log("yuh o")}
 	}
 		
