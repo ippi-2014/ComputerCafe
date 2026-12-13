@@ -63,7 +63,15 @@
 	const cell8 = document.getElementById("cell8")
 	const cell9 = document.getElementById("cell9")
 	const statustxt = document.getElementById("status")
-	const cellstate = document.getElementById("cellstatus")
+	let cellstatecell1 = "Empty"
+	let cellstatecell2 = "Empty"
+	let cellstatecell3 = "Empty"
+	let cellstatecell4 = "Empty"
+	let cellstatecell5 = "Empty"
+	let cellstatecell6 = "Empty"
+	let cellstatecell7 = "Empty"
+	let cellstatecell8 = "Empty"
+	let cellstatecell9 = "Empty"
 	let turn = "x"
 	let filled = 0
 	let state = "X is aan de beurt!"
@@ -75,6 +83,7 @@
 			return
 		}
 		const cell = document.getElementById("cell" + id)
+		const cellid = document.getElementById(cell)
 		if (cell.innerHTML) {return}
 		const icon = document.createElement("div")
 		if (turn === "o") {
@@ -84,6 +93,7 @@
 		}
 		else if (turn === "x") {
 			icon.innerHTML = cross
+			cellstatus(id) = "x"
 			turn = "o"
 			state = "O is aan de beurt!"
 		}
