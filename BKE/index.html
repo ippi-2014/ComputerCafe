@@ -62,17 +62,10 @@
 	let gameOver = false
 	statustxt.innerHTML = "X is aan de beurt!"
 	
-	reset.addEventListener("click", function () {
-		cells["cell1"] = ""
-		cells["cell2"] = ""
-		cells["cell3"] = ""
-		cells["cell4"] = ""
-		cells["cell5"] = ""
-		cells["cell6"] = ""
-		cells["cell7"] = ""
-		cells["cell8"] = ""
-		cells["cell9"] = ""
-	});
+	reset.addEventListener("click", resetSpel()};
+	
+	function resetSpel() {
+		cells = {cell1:"", cell2:"", cell3:"", cell4:"", cell5:"", cell6:"", cell7:"", cell8:"", cell9:""}
 	
 	function checkWinners() {
 		for (const lijn of winnaars) {
