@@ -30,6 +30,12 @@
     border: 1.5px solid black;
     margin-bottom: 2px;
   }
+  #resetKnop {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+  }
   </style>
 </head>
 <body>
@@ -50,7 +56,7 @@
 	]
 
 	// Wat er in elk vakje staat: "x", "o" of "" (leeg)
-	const cells = {cell1:"", cell2:"", cell3:"", cell4:"", cell5:"", cell6:"", cell7:"", cell8:"", cell9:""}
+	let cells = {}
 
 	const circle = `<svg viewBox="0 0 100 100" width="190" height="190"><circle cx="50" cy="50" r="30" fill="none" stroke="blue" stroke-width="10"/></svg>`
 	const cross = `<svg viewBox="0 0 100 100" width="180" height="180"><line x1="20" y1="20" x2="80" y2="80" stroke="red" stroke-width="10" stroke-linecap="round"/><line x1="80" y1="20" x2="20" y2="80" stroke="red" stroke-width="10" stroke-linecap="round"/></svg>`
@@ -60,14 +66,18 @@
 	let turn = "x"
 	let filled = 0
 	let gameOver = false
-	statustxt.innerHTML = "X is aan de beurt!"
-	
-	reset.addEventListener("click", resetSpel);
-	
+
 	function resetSpel() {
 		cells = {cell1:"", cell2:"", cell3:"", cell4:"", cell5:"", cell6:"", cell7:"", cell8:"", cell9:""}
-	};
-	
+		for (let i = 1; i <= 9; i++) {
+			document.getElementById("cell" + i).innerHTML = ""
+		}
+		turn = "x"
+		filled = 0
+		gameOver = false
+		statustxt.innerHTML = "X is aan de beurt!"
+	}
+
 	function checkWinners() {
 		for (const lijn of winnaars) {
 			const [a, b, c] = lijn
@@ -111,15 +121,12 @@
 		statustxt.innerHTML = turn === "x" ? "X is aan de beurt!" : "O is aan de beurt!"
 	}
 
-	document.getElementById("cell1").addEventListener("click", () => place(1))
-	document.getElementById("cell2").addEventListener("click", () => place(2))
-	document.getElementById("cell3").addEventListener("click", () => place(3))
-	document.getElementById("cell4").addEventListener("click", () => place(4))
-	document.getElementById("cell5").addEventListener("click", () => place(5))
-	document.getElementById("cell6").addEventListener("click", () => place(6))
-	document.getElementById("cell7").addEventListener("click", () => place(7))
-	document.getElementById("cell8").addEventListener("click", () => place(8))
-	document.getElementById("cell9").addEventListener("click", () => place(9))
-	
+	for (let i = 1; i <= 9; i++) {
+		document.getElementById("cell" + i).addEventListener("click", () => place(i))
+	}
+
+	reset.addEventListener("click", resetSpel)
+
+	resetSpel()
 </script>
 </html>
