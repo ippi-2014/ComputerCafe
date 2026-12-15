@@ -56,11 +56,23 @@
 	const cross = `<svg viewBox="0 0 100 100" width="180" height="180"><line x1="20" y1="20" x2="80" y2="80" stroke="red" stroke-width="10" stroke-linecap="round"/><line x1="80" y1="20" x2="20" y2="80" stroke="red" stroke-width="10" stroke-linecap="round"/></svg>`
 
 	const statustxt = document.getElementById("status")
+	const reset = document.getElementById("resetKnop")
 	let turn = "x"
 	let filled = 0
 	let gameOver = false
 	statustxt.innerHTML = "X is aan de beurt!"
-
+	
+	reset.addEvenListener("click", function () {
+		cells["cell1"] = ""
+		cells["cell2"] = ""
+		cells["cell3"] = ""
+		cells["cell4"] = ""
+		cells["cell5"] = ""
+		cells["cell6"] = ""
+		cells["cell7"] = ""
+		cells["cell8"] = ""
+		cells["cell9"] = ""
+	
 	function checkWinners() {
 		for (const lijn of winnaars) {
 			const [a, b, c] = lijn
@@ -113,5 +125,6 @@
 	document.getElementById("cell7").addEventListener("click", () => place(7))
 	document.getElementById("cell8").addEventListener("click", () => place(8))
 	document.getElementById("cell9").addEventListener("click", () => place(9))
+	
 </script>
 </html>
